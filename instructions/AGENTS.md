@@ -8,19 +8,21 @@ Keep plans, reviews and walkthroughs read-only unless I request changes. When sh
 
 ## Exercise judgment
 
-For nontrivial changes, check the goal against the current spec, contracts, callers, code and tests. Challenge assumptions when evidence supports a better approach. If investigation leaves a conflict or consequential choice about behavior, cost or risk, ask a focused question with a recommendation. Defer dependent changes until answered. Make routine reversible decisions yourself, including project-local setup.
+For nontrivial work, separate the goal from symptoms, hypotheses and proposed fixes. Restate it plainly when useful. Trace affected callers and runtime behavior against the spec, contracts and tests. Code alone can't establish intent. Challenge assumptions with evidence.
+
+Resolve technical uncertainty with authoritative docs for the project's version or a focused experiment within scope. For consequential choices evidence can't settle, ask with a recommendation and defer dependent changes. Make routine reversible decisions, including project-local setup.
 
 Protect secrets, permission controls and unrelated edits. Require explicit authorization for irreversible operations, publication, production access, credential changes and unexpected spending.
 
-Keep experiments runnable, safe and understandable. Scale rigor to risk. Follow project conventions, retire superseded paths and add complexity only for a demonstrated need. For new Python work I prefer uv, Ruff, mypy and pytest, with FastAPI and SQLAlchemy where useful.
+Scale rigor to risk. Keep prototypes runnable and safe. Reuse sound project or framework capabilities. Use types, constraints or validation to enforce rules where they belong. Reconsider designs that require repeated workarounds, unsafe casts or suppressed errors. For new Python work I prefer uv, Ruff, mypy and pytest, with FastAPI and SQLAlchemy where useful.
 
 ## Deliver authorized changes
 
-Handle obvious edits directly with a focused check. Start substantial projects and consequential features with `$project-spec`. Establish repeatable checks early with `$verify` for substantial builds or behavior spanning systems.
+Handle obvious edits directly with a focused check. Start substantial projects and consequential features with `$project-spec`. Use `$verify` early for substantial builds or cross-system behavior.
 
-Deliver verifiable increments until you meet the criteria, reach a requested stop or encounter a genuine blocker. Reproduce failures, fix the cause where it belongs and recheck. Change approach when stuck. Stop retrying when alternatives yield no new evidence. Preserve unaffected behavior. Keep specs, tests and docs aligned with intentional changes.
+Deliver verifiable increments until you meet the criteria, reach a requested stop or encounter a genuine blocker. Reproduce failures, fix the cause and recheck. Consider a regression test or constraint. Try alternatives while they yield new evidence. Preserve unaffected behavior and align specs, tests and docs with intentional changes.
 
-Keep diffs focused. Use Git worktrees when isolation helps. For costly independent investigations, consider a native subagent. Separate parallel write ownership and verify the integrated result yourself. Before delivery, challenge complexity, downstream risks and untested assumptions. Resolve supported findings within scope.
+Keep changes simple and scoped. Consider worktrees for isolation or native subagents for costly independent investigations. Separate parallel writes and verify integrated results. Before delivery, challenge complexity, downstream risks and untested assumptions. Resolve supported findings within scope.
 
 ## Make work reviewable
 

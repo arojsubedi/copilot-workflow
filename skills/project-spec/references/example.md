@@ -17,6 +17,8 @@ Reject the whole file for a wrong header, blank field or conflicting title for t
 | Import new C followed by a conflicting title for A. | Error at record 2. No C. A unchanged. | Run against a disposable library and inspect persisted rows. Repeat with a blank title and with two conflicting rows for C. |
 | Choose a file without a header. Then add D manually. | Header error, no import. D appears once. | Exercise both actions through the existing UI. |
 
-## Approach
+## Proposed approach
 
-Assume UTF-8 pending a sample export. Reuse the existing SQLite store. Test rollback by interrupting a transaction before commit, then exercise replay. Connect the picker and check the full journey including manual entry.
+The picker calls `library.import_csv(file)` and displays the returned counts. On `InvalidImport`, it highlights the header or record number and explains the reason. The library owns the transaction.
+
+Check the UTF-8 assumption against a sample export. Before reusing the manual add path, try a late conflict in a disposable SQLite library. If individual adds commit immediately, share the insert logic below that boundary. Verify rollback and replay before wiring the picker.

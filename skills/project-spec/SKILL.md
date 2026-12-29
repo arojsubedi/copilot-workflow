@@ -1,28 +1,28 @@
 ---
 name: project-spec
-description: Discover requirements and shape or resume a substantial software project or feature.
+description: Discover requirements, shape or resume a substantial software project or feature.
 ---
 
 # Project spec
 
-Use a durable spec when several decisions, interfaces or sessions must agree on behavior. Reuse a relevant project document or start one short `SPEC.md` near the work. Keep a proposal in chat unless a file is requested. For a narrow change with clear expectations, use those directly.
+For substantial builds or a requested milestone pause, save the agreed behavior for the whole build before coding, including later increments. Reuse the project spec or start a short `SPEC.md`. For a single small edit, use the request directly. Keep planning-only proposals in chat unless asked to save them.
 
-## Discover the problem
+## Discover the behavior
 
-Identify who needs the change, what they do today and what success looks like. Inspect existing examples, contracts, affected consumers and constraints before asking. In a new project, start from the user's desired experience. Distinguish stated requirements from current behavior, assumptions and proposed design choices.
+Start with the person, their goal and a concrete journey from trigger to observable outcome. For a new project, find the smallest useful experience. For an existing feature, distinguish documented promises from observed behavior. Check representative callers, stored data, tests or a running example. Identify what changes, what must keep working and any gaps.
 
-Walk through a representative journey from trigger to observable result. Look for the decision most likely to change it. What happens on interruption, invalid input or retry? Who can see or change the result? Pursue only relevant branches.
+Explore consequential branches such as interruption, invalid input, permissions or retries. Resolve technical questions from evidence. For product choices, show how plausible answers change the journey, explain why it matters and recommend a direction. If row 80 fails, should the first 79 stay saved?
 
-Interview the user about consequential gaps that evidence cannot settle. Offer a concrete scenario with plausible outcomes, explain the trade-off and recommend a default. For instance, if row 80 is invalid, should the first 79 remain saved? Follow up where an answer changes the design. Leave unresolved choices open and pause only the work they govern.
+In collaborative discovery, invite the user's choice on the most important scenario, then reflect the answer in an acceptance example and follow its implications. Leave room to revise before building. In autonomous work, infer low-risk details and ask only about unresolved consequential choices. Leave dependent work open until answered.
 
-## Make it testable
+## Make it transferable
 
-Write for someone without the conversation. Cover the objective, journeys, scope and exclusions, confirmed constraints, important assumptions and decisions. Give observable acceptance examples with starting state, action and expected result, including what must remain unchanged on failure. See the [worked example](references/example.md) if useful.
+Write for an engineer without the conversation. Capture the objective, journeys, scope and exclusions. Separate confirmed constraints from assumptions and proposed design. For each important outcome, give the starting state, action, expected result and how to observe it. Include failure effects and compatibility promises. See the [worked example](references/example.md) if useful.
 
-Before building, walk the examples against the requirements. Resolve contradictions and missing outcomes. Could an implementation pass all the checks yet fail the main journey? Strengthen weak criteria. Label suggested targets as proposals until supported. Keep speculative improvements out of scope.
+Walk the examples against the requirements. Resolve contradictions. Could every check pass while a user or existing consumer still fails? Close that gap. Flag speculative targets as proposals.
 
-## Deliver and resume
+## Build and resume
 
-Where dependencies or uncertainty matter, outline a technical approach and sequence of working increments, each with a check. Test the riskiest assumption early. With implementation authorized, proceed without a separate sign-off. Revise the approach as evidence changes. Keep the spec and tests aligned with intent without relaxing a criterion to fit the code.
+Where useful, sketch the approach at existing architectural boundaries and sequence working increments with a check for each. Test the riskiest assumption early. Continue through authorized implementation, respecting requested stops. Adapt the design to evidence. Never weaken acceptance to fit the code.
 
-Across sessions, maintain one short checkpoint near the spec with the current state, reproduction command, open risks and next unchecked outcome. On return, compare it with the actual changes and rerun the relevant check. Retire the checkpoint when done.
+When pausing a build, leave one brief checkpoint in the spec or existing tracker with current state, a portable check command, open risks and the next unchecked outcome. Keep session restrictions and machine paths out of the spec. On return, inspect the actual diff and rerun the relevant check before relying on it. Retire the checkpoint when done.

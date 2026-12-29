@@ -286,8 +286,11 @@ class Lifecycle(unittest.TestCase):
         put(self.record, json.dumps(state).encode())
         self.conflict()
 
-    def test_record_failure_rolls_back_all_writes_and_cleans_temps(self):
-        put(self.instructions, b"private")
+    def assert_record_failure_rolls_back(self):
+        def contents():
+            return {p: p.read_bytes() for p in self.home.rglob("*") if p.is_file()}
+
+        before = contents()
         real_replace = os.replace
 
         def fail_record(src, dst):
@@ -296,13 +299,25 @@ class Lifecycle(unittest.TestCase):
             real_replace(src, dst)
 
         with (
+            patch.object(workflow, "SOURCE", self.source),
             patch.object(os, "replace", fail_record),
             self.assertRaisesRegex(OSError, "busy"),
         ):
             workflow.manage("install", self.home, self.codex)
-        self.assertEqual(self.instructions.read_bytes(), b"private")
-        self.assertEqual(
-            [p for p in self.home.rglob("*") if p.is_file()], [self.instructions]
-        )
+        self.assertEqual(contents(), before)
         self.cli("install")
         self.cli("check")
+
+    def test_record_failure_rolls_back_all_writes_and_cleans_temps(self):
+        put(self.instructions, b"private")
+        self.assert_record_failure_rolls_back()
+
+    def test_failed_update_restores_prior_instructions_skills_and_record(self):
+        put(self.instructions, b"private")
+        self.cli("install")
+        put(self.defaults, b"updated defaults")
+        put(self.spec, b"updated spec")
+        put(self.source / "skills/verify/SKILL.md", b"updated verification")
+        self.assert_record_failure_rolls_back()
+        self.cli("uninstall")
+        self.assertEqual(self.instructions.read_bytes(), b"private")

@@ -1,28 +1,26 @@
 ---
 name: verify
-description: Establish or exercise repeatable checks for substantial builds and cross-system behavior.
+description: Establish repeatable checks or verify real behavior across application boundaries.
 ---
 
 # Verify behavior
 
-Start from the user's acceptance criteria, a documented contract or an independently derived example. Identify the observation that would disprove success. For fixes, show the reproducer fails before the correction when practical.
+Start from the requested outcome, acceptance examples and affected contracts. Identify what would disprove success and what existing consumers must still observe. For fixes, demonstrate the failure before the correction when practical.
 
-Find the project's verification entry points in relevant instructions, scripts, test fixtures, CI or run documentation. Inspect side effects before running them. When building a substantial project without a usable check, establish one early in the project. Prefer a small executable test or smoke command with disposable data, clear failure signals and brief local setup instructions. Run it from a clean starting state.
+Find relevant instructions, scripts, fixtures, CI and run commands. Inspect side effects. Use disposable resources and clean up only what you created. Never probe production without authorization. For verification alone, leave project files untouched and report reproducible findings.
 
-## Test the actual claim
+For substantial builds, close setup gaps early. Provide the smallest repeatable path from declared dependencies and local configuration to a running application and a check with a clear failure signal. Document portable project commands and sample data. Try them in a clean environment when feasible.
 
-Run relevant repository checks and inspect what ran, including skips. Choose the lowest-cost additional probe that reaches any untested boundary.
+## Observe the outcome
 
-- For a service, start the current build locally, wait for readiness and send real requests. Check returned values and durable side effects independently. Restart or replay when persistence or retry behavior matters.
-- For a UI, drive the user journey in a browser. Inspect rendered state at the relevant sizes and capture screenshots when appearance matters.
-- For a CLI or container, exercise the intended entry point. Inspect outputs, exit status and resulting state. A successful build or healthy process alone cannot establish the user outcome.
+Map each material claim to evidence. Inspect what repository checks actually ran, including skips. For uncovered behavior, choose the cheapest probe that reaches the relevant boundary. Confirm you're exercising the changed code.
 
-Try a plausible failure or boundary case. Check for partial writes or unintended effects. Use isolated resources and clean up only what you started or created. Never point a probe at production without authorization.
+- For services, start the current build locally, wait for readiness and send real requests. Check both responses and side effects. Restart or replay where durability matters.
+- For a UI, drive the journey in a browser. Inspect rendered state at relevant sizes and capture screenshots when appearance matters.
+- For a CLI or container, invoke the intended entry point. Inspect outputs, exit status and resulting state.
+
+Try a realistic failure or edge case. Check for partial writes. For changed interfaces, exercise an existing caller or saved fixture alongside the new path. Use judgment or independent review for subjective risks. A verdict cannot replace a check.
 
 ## Close the gap
 
-For subjective quality or architectural risks, use judgment or a focused independent review alongside observable evidence. A verdict cannot replace a check.
-
-Under implementation authority, isolate failures, correct the cause and repeat affected checks, including the user journey. For verification alone, use disposable probes and report reproducible findings without editing project files. If a check is blocked, try a safe alternative and state what it leaves unproven.
-
-Report what you exercised, expected versus observed behavior and any remaining gaps. Keep unmet or unverified criteria open.
+With implementation authorized, isolate failures, correct the cause and rerun affected checks, including the journey. If blocked, try a safe alternative and identify what remains unproven. At delivery or a requested checkpoint, report the checks and expected versus observed behavior for that increment. Keep unverified or unmet criteria open.

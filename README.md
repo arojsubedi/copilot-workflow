@@ -1,28 +1,29 @@
 # Personal workflow for Codex
 
-Give Codex a goal and the constraints that matter. For small changes it works directly. For a substantial build it discovers requirements, writes a short spec and delivers working increments. Ask for a plan only to explore the design without changing the project.
+[Personal defaults](instructions/AGENTS.md) guide everyday work. Two skills help Codex [shape a spec](skills/project-spec/SKILL.md) and [verify behavior](skills/verify/SKILL.md) when the work warrants it. A third supports explicit tutoring. Local conventions, setup and checks stay in each project.
 
 ## Start a project
 
-Open a project folder in Codex and try this request.
+After [installation](#install-or-update), open a project folder and describe the outcome in your own words. For example, say or type this.
 
-> Build a local equipment loan API in Python. The desk operator needs to register tools, lend them and accept returns. Keep loans across restarts. A second loan must leave the first borrower intact. Use SQLite. No accounts or deployment. Show me how to run it.
+> Build a local equipment loan API in Python. The desk operator registers tools, lends them and accepts returns. Keep loans across restarts. Reject a second loan without changing the borrower. Use SQLite. No accounts or deployment. Show me how to run it.
 
-Codex should investigate before asking about decisions that change the outcome. A saved spec captures the intended behavior and how to recognize success. Local commands, fixtures and checks belong in the project. For longer work, resume with “Continue from the spec and check the current state before trusting the checkpoint.”
+Codex should investigate consequential gaps, ask what it can't infer, write a short spec and build through verification. For small edits, expect a focused change and check. Creative requests can go directly to the relevant tools.
 
-## Choose the level of help
+## Steer the work in conversation
 
-[Personal defaults](instructions/AGENTS.md) apply across projects. Project instructions supply local constraints. Skills add detail on demand.
-
-| Request | What to expect |
+| Try saying | What to expect |
 | --- | --- |
-| “Fix the typo in this command's help.” | A focused change and a proportionate check. |
-| “Use `$project-spec` to shape this feature. Plan only, in chat.” | [Requirements discovery](skills/project-spec/SKILL.md), trade-offs and testable examples. |
-| “Use `$verify` to check that a rejected loan preserves the borrower.” | [Behavioral checks](skills/verify/SKILL.md) and evidence. A verification-only request leaves the implementation alone. |
-| “Explain a SQL join with an example.” | A direct explanation. |
-| “Use `$socratic-tutor` to teach me SQL joins.” | [Jane Street's tutor](skills/socratic-tutor/SKILL.md) starts a diagnostic, one question at a time. [Source and license](skills/socratic-tutor/SOURCE.md). |
+| “Let's design reservations together before we build. Keep it in chat.” | A concrete scenario, such as a late pickup, and a choice for you to make. Your answer shapes the acceptance examples. |
+| “Build it and explain how you prevent a double loan as you go.” | A guided build that continues while explaining the key decisions. |
+| “Pause after I can lend a tool through the API, before starting returns.” | A working increment, evidence and a review point. Codex waits for you. |
+| “Continue from the spec in this fresh session.” | A check against the code and current results before continuing. |
+| “Review the loan flow. Walk me through how a request reaches SQLite.” | A read-only tour of the relevant code and risks. |
+| “Check that a rejected loan preserves the borrower across restart.” | Verification against the running app with disposable data. No implementation edits. |
 
-The spec and verification skills can be selected automatically. Name them explicitly when you want a particular workflow. The tutor uses Codex's [explicit invocation setting](https://developers.openai.com/codex/skills). In the CLI, type `$` to open the skill picker. A separate review can help with a consequential design choice. Ask a native subagent to challenge a specific risk without editing, and have the primary agent exercise the behavior.
+For substantial builds, use the handoff to follow the changed path, inspect the choices Codex made, and see what remains unverified. Ask for a deeper walkthrough of any unfamiliar step.
+
+Name `$project-spec` or `$verify` to request either skill directly. In the CLI, type `$` to open the skill picker. “Explain a SQL join” gets a direct example. “Use `$socratic-tutor` to teach me SQL joins” starts [Jane Street’s tutor](skills/socratic-tutor/SKILL.md) with one question at a time. Its [Codex policy](https://developers.openai.com/codex/skills) requires explicit invocation. See [source and license](skills/socratic-tutor/SOURCE.md).
 
 ## Install or update
 

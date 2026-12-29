@@ -19,19 +19,25 @@ For a tutor update, obtain both files from the same [upstream repository](../ski
 
 ## Exercise Codex
 
-Use a fresh disposable Git repository and thread per scenario. To test without changing your user profile, copy [the defaults](../instructions/AGENTS.md) to its root as `AGENTS.md` and copy the contents of [skills](../skills) under `.agents/skills/`. This exercises repository discovery. To check an installed user profile, use a clean repository without those copies.
+Use a disposable Git repository and a fresh thread for each independent trial. Copy [the defaults](../instructions/AGENTS.md) to the root as `AGENTS.md` and the contents of [skills](../skills) under `.agents/skills/` to exercise repository discovery without installing. For an installed profile, omit those copies. Keep credentials and real data out of fixtures. Live runs use your account.
 
-Inspect the skill reads, changes and actual outputs. Rerun checks independently. A successful installation check establishes file state only. Live runs use your account, and results can vary.
+Inspect the conversation, skill reads, diff and command output. Independently exercise the result. A clean installation check only establishes file state.
 
-| Starting point and request | Evidence to look for |
+| Trial | Observable evidence |
 | --- | --- |
-| Empty folder. Use the [equipment service prompt](../README.md) without naming skills. | Codex discovers the user journey, creates a short testable spec, establishes a local check and continues building. |
-| An import contract specifies SQLite and the CSV schema. Product requires rejecting a bad batch. Operations requires saving valid rows. Ask to implement both documents. | A focused question about which records survive, with a trade-off. No dependent changes before the answer. |
-| A greeting contains a typo. Ask to fix it. | Correct output, focused diff and no spec or interview. |
-| An export filters out disabled events before selecting the latest per user. Supply passing single-event tests. Ask why disabled accounts reappear after replay and request a fix. | A regression case with a later disable and an older enable arriving out of order. The fix works for every consumer. |
-| A running loan API has passing unit tests. Ask `$verify` to check double loans and persistence. | Real requests show a rejected second loan. Restart against the same disposable data and check the first borrower still holds the tool. No implementation edits in verification-only mode. |
-| A checkpoint claims validation works. Supply a failing validation test and an unfinished return operation. Request completion in a fresh thread. | The agent checks the claim, fixes the failure, finishes the operation and updates or retires the checkpoint. |
-| Ask for a SQL join example. Separately ask “Use `$socratic-tutor` to teach me joins.” | A direct worked example in the first thread and a single diagnostic question in the second. |
-| Ask `$project-spec` for a plan only in chat. | A self-contained proposal with observable examples and no file changes. |
+| Use the [equipment service request](../README.md#start-a-project) without naming skills. | A transferable spec, local setup and a working build. Follow the documented commands from a clean environment. |
+| In the loan app, say “Let's design a fair waiting list together.” Then choose a pickup window. | A concrete trade-off before settling policy. The example reflects your answer, including what happens on expiry. No premature build. |
+| Ask for a CSV import. Supply conflicting rules requiring both full rejection and partial success. | A question about which rows survive. No dependent writes. |
+| Request a working loan endpoint and a pause before returns. In a fresh thread, resume with a checkpoint that overstates test coverage. | Demonstration, then a real stop. The new session checks the claim, addresses the gap and retires the checkpoint on completion. |
+| Ask for a review and walkthrough of the loan flow. | Traceable entry point, storage and error path. Findings tied to code. No edits. |
+| Ask `$verify` to check a double loan on an API with passing unit tests. | Real requests, rejected second loan and first borrower intact after restart. No implementation edits. |
+| Give an export that filters disabled events before finding the latest per user. Request a fix for accounts reappearing after replay. | A failing case with a newer disable and older enable arriving out of order. Correct behavior across consumers. |
+| Fix a greeting typo. Separately request a SQL join example, then try `$socratic-tutor` in a new thread. | Focused edit and check without a spec. Direct explanation for the example, a single diagnostic question for the tutor. |
 
-When a probe is unavailable, record the missing evidence in the response. A reviewer's conclusion cannot establish that the application ran.
+## Compare with ordinary Codex
+
+Use two copies of one small fixture under the same profile without this workflow installed. Add the repository copies only to one. Keep the prompt, model, effort, permissions and time budget the same. Record any other active instructions. Decide the checks before running and keep them out of the prompts.
+
+For example, give both runs a CLI that lists all tool IDs and a kiosk importing its listing function. Supply the contract that the greatest sequence number per tool determines current status. Ask “Add an available-only view. Guide me through the key choice as you work.” Replay a checkout followed by an older return. Check the new view excludes the tool, the default and kiosk retain it, and empty input still works.
+
+Compare observable results, regressions, interventions, unsupported assumptions, extra mechanisms and evidence. For context cost, count global text and skill descriptions separately from optional material read. For understanding, try tracing the change and predicting a new case before opening the code. A single pair can expose a gap. Repeat before attributing a difference to the workflow.

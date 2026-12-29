@@ -1,20 +1,22 @@
-# Import a reading list
+# Import books into an existing reading list
 
-A reader moving from a spreadsheet can import a local CSV and safely retry after an interruption. This covers one library. Sharing and ongoing synchronization are out of scope.
+A reader can import a spreadsheet into one offline library and safely retry after an interruption. Editing existing books, sharing and ongoing synchronization are out of scope.
 
-## Behavior
+## Contract
 
-The reader chooses a file with a stable book ID and a title per row. Show counts for new and unchanged books. Reject the whole file on a blank title or a conflicting title for an existing ID. Identify the offending row. Keep the existing library intact.
+The reader selects a CSV with header `id,title`. Show counts of new and unchanged books. Compare titles exactly by stable ID. Count matching repeats as unchanged, including repeats within the file. Insert new books as unread. Preserve existing titles, reading status and the manual add flow.
 
-## Constraints and decisions
+Reject the whole file for a wrong header, blank field or conflicting title for the same ID. Identify the header or first invalid data record, counting from one after the header. A restart must reveal either the entire import or none of it.
 
-The library must work offline and survive restarts. The export is assumed to use UTF-8, which can be checked against a sample. Use a transaction in the existing SQLite store so validation and writes succeed or fail together.
+## Acceptance and checks
 
-## Acceptance examples
-
-- Given book A, import matching A and new B. Show one unchanged and one added. Restart and repeat. Both IDs survive and the second run adds zero.
-- Given A, import new C followed by a conflicting A. Identify row two of the data. After reopening the library, A retains its title and C is absent.
+| Starting state and action | Expected result | Verification |
+| --- | --- | --- |
+| A is read. Import matching A and two copies of new B. | One added, two unchanged. A stays read and B is unread. | Import through the file picker and inspect both records after reopening. |
+| Repeat the same import after restart. | Zero added, three unchanged. | Check displayed counts and query the store for duplicate IDs. |
+| Import new C followed by a conflicting title for A. | Error at record 2. No C. A unchanged. | Run against a disposable library and inspect persisted rows. Repeat with a blank title and with two conflicting rows for C. |
+| Choose a file without a header. Then add D manually. | Header error, no import. D appears once. | Exercise both actions through the existing UI. |
 
 ## Approach
 
-First exercise rollback and replay against a disposable database. Then connect the file picker and check both examples through the running application.
+Assume UTF-8 pending a sample export. Reuse the existing SQLite store. Test rollback by interrupting a transaction before commit, then exercise replay. Connect the picker and check the full journey including manual entry.

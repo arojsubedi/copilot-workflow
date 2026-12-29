@@ -1,0 +1,3 @@
+skills/** text eol=lf
+skills/socratic-tutor/SKILL.md -text
+skills/socratic-tutor/LICENSE.md -text

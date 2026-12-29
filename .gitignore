@@ -7,7 +7,6 @@ Thumbs.db
 .env.*
 *.log
 local/
-
-# Private project configuration stays in source; only the template ships.
-/projects/*.[mM][dD]
-!/projects/project.example.md
+/projects/
+.ruff_cache/
+.mypy_cache/

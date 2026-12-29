@@ -1,79 +1,54 @@
-# Engineering workflow for Copilot
+# Personal workflow for Codex
 
-This is a personal engineering workflow for GitHub Copilot. It keeps engineering behavior, private project context, repeatable workflows, and writing preferences consistent across repositories without requiring those repositories to contain your personal configuration.
+[Personal defaults](instructions/AGENTS.md) guide everyday work. Two skills help Codex [shape a spec](skills/project-spec/SKILL.md) and [verify behavior](skills/verify/SKILL.md) when the work warrants it. A third supports explicit tutoring. Local conventions, setup and checks stay in each project.
 
-It is designed for day-to-day software work where the repository and connected tools remain the source of truth. The workflow helps Copilot gather the right evidence, use specialized guidance only when it applies, and ask before it changes a shared or external system.
+## Start a project
 
-## What it helps with
+After [installation](#install-or-update), open a project folder and describe the outcome in your own words. For example, say or type this.
 
-- Grounding normal engineering questions and changes in the current repository.
-- [Planning substantial, ambiguous, or cross-cutting work](docs/planning.md).
-- Implementing changes around the repository's existing contracts and responsibilities.
-- Reviewing a meaningful implementation pass before treating it as complete.
-- [Reviewing an existing PR](docs/pr-review.md) for supported behavior, affected contracts, and evidence-backed findings.
-- Preparing Jira stories from current project requirements.
-- Preparing pull requests, including appropriate reviewers.
-- Catching up on an existing PR's review discussion and relevant Jira history without changing either system.
-- Applying private per-project GitHub, Jira, reviewer, and convention facts.
-- Keeping plans, reviews, PRs, Jira stories, and other engineering prose in a consistent voice.
-- Requiring an exact preview and explicit approval before consequential external changes such as creating an issue or PR, requesting reviewers, pushing, merging, or posting a review.
+> Build a local equipment loan API in Python. The desk operator registers tools, lends them and accepts returns. Keep loans across restarts. Reject a second loan without changing the borrower. Use SQLite. No accounts or deployment. Show me how to run it.
 
-## How it works
+Codex should investigate consequential gaps, ask what it can't infer, write a short spec and build through verification. For small edits, expect a focused change and check. Creative requests can go directly to the relevant tools.
 
-General engineering guidance applies across repositories. Copilot may select a focused skill based on the request and its description; automatic selection is not guaranteed. When a task depends on a configured project, the workflow directs it to identify that project and read only its private profile. Meaningful prose also uses the writing style and the example for that kind of output.
+## Steer the work in conversation
 
-Personal task skills use the `eng-` namespace. Explicitly invoke `/eng-planning` or `/eng-pr-review` when you want to make the workflow choice unambiguous. See [skill discovery](docs/setup.md#verify-skill-selection) for optional source verification and troubleshooting.
-
-The repository, its own instructions, and current GitHub or Jira data still provide the facts. Personal configuration supplements that evidence; it does not replace it. See [DESIGN.md](DESIGN.md) for the conceptual model.
-
-## Configure and install
-
-Python 3.12 or newer is the only installer dependency.
-
-1. Copy `projects/project.example.md` to a local profile such as `projects/my-project.md`.
-2. Fill in the project-specific values and set `Configuration status: READY`.
-3. Run:
-
-```text
-python setup.py
-python setup.py --check
-python setup.py --status
-```
-
-4. If you use the Copilot app, complete its manual app-instructions step described in [the setup guide](docs/setup.md#install-and-check).
-
-You may install without a READY profile for repository-only work, then add project configuration later. Profiles are local and ignored by Git. Do not store credentials in them.
-
-## Customize the workflow
-
-If Copilot keeps doing something you dislike, change the owner of that behavior and rerun setup.
-
-| If you want to change... | Edit... |
+| Try saying | What to expect |
 | --- | --- |
-| General engineering judgment | [`instructions/baseline.md`](instructions/baseline.md) |
-| How planning works | [`skills/eng-planning/SKILL.md`](skills/eng-planning/SKILL.md) |
-| How implementation works | [`skills/eng-implementation/SKILL.md`](skills/eng-implementation/SKILL.md) |
-| Implementation self-review | [`skills/eng-implementation-review/SKILL.md`](skills/eng-implementation-review/SKILL.md) |
-| PR review | [`skills/eng-pr-review/SKILL.md`](skills/eng-pr-review/SKILL.md) and [its architecture](docs/pr-review.md) |
-| PR preparation | [`skills/eng-prepare-pr/SKILL.md`](skills/eng-prepare-pr/SKILL.md) |
-| Jira story preparation | [`skills/eng-jira-story/SKILL.md`](skills/eng-jira-story/SKILL.md) |
-| PR and Jira review catch-up | [`skills/eng-review-context/SKILL.md`](skills/eng-review-context/SKILL.md) |
-| Tone or writing voice | [`writing/style.md`](writing/style.md) and its [matching example](writing/style.md#examples) |
-| GitHub, Jira, or reviewer facts for one project | That local file under `projects/` |
-| Installation behavior | [`setup.py`](setup.py) and [the setup guide](docs/setup.md) |
+| “Let's design reservations together before we build. Keep it in chat.” | A concrete scenario, such as a late pickup, and a choice for you to make. Your answer shapes the acceptance examples. |
+| “Build it and explain how you prevent a double loan as you go.” | A guided build that continues while explaining the key decisions. |
+| “Pause after I can lend a tool through the API, before starting returns.” | A working increment, evidence and a review point. Codex waits for you. |
+| “Continue from the spec in this fresh session.” | A check against the code and current results before continuing. |
+| “Review the loan flow. Walk me through how a request reaches SQLite.” | A read-only tour of the relevant code and risks. |
+| “Check that a rejected loan preserves the borrower across restart.” | Verification against the running app with disposable data. No implementation edits. |
 
-Work repositories can keep their own repository-specific instructions. Avoid duplicating the same generic guidance in both places.
+For substantial builds, use the handoff to follow the changed path, inspect the choices Codex made, and see what remains unverified. Ask for a deeper walkthrough of any unfamiliar step.
 
-## Updating or removing it
+Name `$project-spec` or `$verify` to request either skill directly. In the CLI, type `$` to open the skill picker. “Explain a SQL join” gets a direct example. “Use `$socratic-tutor` to teach me SQL joins” starts [Jane Street’s tutor](skills/socratic-tutor/SKILL.md) with one question at a time. Its [Codex policy](https://developers.openai.com/codex/skills) requires explicit invocation. See [source and license](skills/socratic-tutor/SOURCE.md).
 
-Edit or update this source clone, then run `python setup.py` and `python setup.py --check` again. Use `python setup.py --status` whenever you want a readable overview of the source, installation, and configured projects. Start a fresh Copilot session so it sees updated files.
+## Install or update
 
-To remove the installed workflow:
+From this checkout, run the following with uv. With Python 3.12+ on PATH, replace `uv run --python 3.12` with `python`. The installer uses only the standard library.
 
-```text
-python setup.py --uninstall
+```powershell
+uv run --python 3.12 setup.py check
+uv run --python 3.12 setup.py install
+uv run --python 3.12 setup.py check
 ```
 
-Uninstall removes only unchanged files previously installed by this workflow. It stops without removing anything if managed content was edited locally, and it preserves unrelated Copilot configuration. If you pasted instructions into the Copilot app, clear those manually afterward.
+`check` is read-only. Exit 0 means current, 1 means missing or outdated, and 2 means a conflict or error. Rerun `install` for updates. Start a fresh Codex session after changes. To rehearse in an empty directory, append `--home <directory>` to every command. This redirects the installer only.
 
-See [setup and troubleshooting](docs/setup.md) for operations and [technical details](docs/technical-details.md) for installed layout, compatibility, ownership, and validation internals.
+To remove the workflow, run `uv run --python 3.12 setup.py uninstall`.
+
+## What setup owns
+
+| Destination | Managed content |
+| --- | --- |
+| `~/.codex/AGENTS.md` | A marked block. Keep other preferences outside it. A nonempty [global override](https://developers.openai.com/codex/guides/agents-md) takes precedence and blocks installation. |
+| `~/.agents/skills/` | The listed skills and their bundled resources. Other clients may also discover skills here. |
+| `~/.codex/personal-workflow.json` | Hashes of managed content and whether the instructions file already existed. |
+
+`CODEX_HOME` redirects the two Codex files. Skills stay under the user home. Use the same environment for updates and removal. An explicit `--home` ignores `CODEX_HOME`. Setup leaves client settings, permission controls and integrations alone.
+
+Setup checks all targets before writing. An independently installed file at a target path or a local edit blocks replacement. Back up conflicting content and reconcile it with the source before retrying. Removal only touches recorded, unchanged content and preserves unrelated files. Empty directories may remain.
+
+Run one installer at a time. Files are replaced individually with best-effort rollback on errors. After an interruption, inspect `check` and the ownership record before retrying. For development, see [verification and maintenance](docs/validation.md).
